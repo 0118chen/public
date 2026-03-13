@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeeSo Web Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>SeeSo Web Demo</h1>
+    <div class="controls">
+      <label>License Key <input id="license" placeholder="输入YOUR_LICENSE_KEY"></label>
+      <label>User ID <input id="userId" placeholder="user-001"></label>
+      <label>重定向URL <input id="redirectUrl"></label>
+      <label>校准点数 <input id="points" type="number" min="3" max="9" value="5"></label>
+      <div class="buttons">
+        <button id="initBtn">初始化</button>
+        <button id="startBtn">开始跟踪</button>
+        <button id="stopBtn">停止跟踪</button>
+        <button id="calibBtn">打开校准页</button>
+      </div>
+    </div>
+    <div id="status" class="status"></div>
+    <canvas id="output"></canvas>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

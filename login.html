@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Login | Gaze Access</title>
+  <link rel="stylesheet" href="/login.css">
+  <!-- 预加载字体（可选，这里使用系统字体栈） -->
+</head>
+<body>
+  <div class="background-mesh"></div>
+  
+  <div class="login-container">
+    <header class="login-header">
+      <h1>Welcome Back</h1>
+      <p>请选择您的登录方式</p>
+    </header>
+
+    <div class="tab-controls">
+      <button class="tab-btn active" data-tab="password">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>账号登录</span>
+      </button>
+      <button class="tab-btn" data-tab="gaze">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        </svg>
+        <span>注视解锁</span>
+      </button>
+    </div>
+
+    <div class="tab-content active" id="password-tab">
+      <form class="login-form" id="passwordForm">
+        <div class="input-group">
+          <label for="username">用户名 / 邮箱</label>
+          <input type="text" id="username" placeholder="name@example.com" autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="submit-btn">登 录</button>
+        <div class="form-footer">
+          <a href="#">忘记密码？</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="tab-content" id="gaze-tab">
+      <div class="gaze-unlock-wrapper">
+        <div class="gaze-status" id="gazeStatus">正在初始化相机...</div>
+        <div class="canvas-container">
+          <canvas id="gazeCanvas" width="300" height="300"></canvas>
+          <!-- 覆盖层用于显示未准备好时的遮罩 -->
+          <div class="gaze-overlay" id="gazeOverlay">
+            <div class="spinner"></div>
+            <p>请允许相机权限并保持面部在画面中</p>
+            <button id="retryGazeBtn" class="secondary-btn" style="display: none;">重试</button>
+          </div>
+        </div>
+        <p class="gaze-hint">请依次注视预设的解锁图案</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/login.js"></script>
+</body>
+</html>
